@@ -1,0 +1,16 @@
+# MATLAB autosave
+*.asv
+
+# macOS
+.DS_Store
+
+# Processed grids (large binary; regenerate from raw)
+data/processed/*.mat
+
+# Simulation outputs
+results/runs/*
+!results/runs/.gitkeep
+
+# Figure exports
+results/figures/*.png
+results/figures/*.pdf
