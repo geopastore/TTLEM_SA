@@ -1,4 +1,4 @@
-# PLIODIS TTLEM Cambeshi
+# PLIODIS TTLEM Chambeshi
 
 Landscape evolution model of the Chambeshi River drainage system, northern Zambia,
 simulating drainage reorganisation over the last 4 Ma. Part of the PLIODIS ERC
