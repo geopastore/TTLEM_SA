@@ -137,7 +137,7 @@ for k = 1:n_faults
 
     subplot(1, n_faults, k);
     imagesc(x_ax, y_ax, fd.signed_dist ./ 1e3);   % km for readability
-    axis xy; colormap(gca, 'RdBu'); colorbar;
+    axis xy; colormap(gca, diverging_cmap(256)); colorbar;
     hold on;
     % overlay fault trace
     [tr_r, tr_c] = find(fd.mask);
@@ -173,4 +173,14 @@ function s = string_or_nan(v)
     else
         s = sprintf('%.1f deg', v);
     end
+end
+
+% ---------------------------------------------------------------------------
+function cmap = diverging_cmap(n)
+    % Blue (negative, hanging wall) -> white -> red (positive, footwall).
+    half = floor(n/2);
+    t    = linspace(0, 1, half)';
+    blue = [t, t, ones(half,1)];
+    red  = [ones(n-half,1), flipud(linspace(0,1,n-half)'), flipud(linspace(0,1,n-half)')];
+    cmap = [blue; red];
 end

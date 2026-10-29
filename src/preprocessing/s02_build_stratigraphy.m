@@ -153,23 +153,25 @@ karoo_thick = (strat_KarooTop.Z - strat_KarooBase.Z) .* karoo_mask;
 karoo_thick(karoo_mask == 0) = NaN;
 depth_to_base = DEM.Z - strat_KarooBase.Z;
 
+[x_ax, y_ax] = getcoordinates(DEM);
+
 fig = figure('Visible', 'off', 'Position', [100 100 1400 500]);
 
 subplot(1,3,1);
-imagesc(DEM.X, DEM.Y, double(lith_grid.Z));
+imagesc(x_ax, y_ax, double(lith_grid.Z));
 axis xy; colormap(gca, lines(6)); colorbar;
 clim([0.5, 6.5]);
 title('Lithology'); xlabel('Easting (m)'); ylabel('Northing (m)');
 
 subplot(1,3,2);
-imagesc(DEM.X, DEM.Y, karoo_thick);
+imagesc(x_ax, y_ax, karoo_thick);
 axis xy; colormap(gca, parula); cb2 = colorbar;
 ylabel(cb2, 'Thickness (m)');
 title('Karoo thickness (Karoo cells only)');
 xlabel('Easting (m)'); ylabel('Northing (m)');
 
 subplot(1,3,3);
-imagesc(DEM.X, DEM.Y, depth_to_base);
+imagesc(x_ax, y_ax, depth_to_base);
 axis xy; colormap(gca, hot); cb3 = colorbar;
 ylabel(cb3, 'Depth to basement (m)');
 title('Depth to basement (all cells)');

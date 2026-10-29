@@ -168,19 +168,9 @@ exportgraphics(fig, out_fig, 'Resolution', 150);
 close(fig);
 fprintf('s04: Figure saved to %s\n', out_fig);
 
-% --- append warning to assumptions_log ---
-log_path = fullfile(project_root, 'docs', 'assumptions_log.md');
-fid = fopen(log_path, 'a');
-if fid ~= -1
-    fprintf(fid, '\n## Initial DEM naive back-strip (added by s04)\n\n');
-    fprintf(fid, ['The initial DEM is a naive back-strip from the modern topography ' ...
-        'assuming all reconstructed uplift is still topographically expressed ' ...
-        'today. It is not a paleotopographic reconstruction. The actual 4 Ma ' ...
-        'drainage geometry is unknown. This initial condition should be treated ' ...
-        'as a sensitivity-test input, not a literal reconstruction.\n']);
-    fclose(fid);
-    fprintf('s04: Warning appended to docs/assumptions_log.md\n');
-end
+% Naive back-strip caveat is recorded once in docs/assumptions_log.md
+% ("Naive back-stripping for initial DEM"); not re-appended on each run.
+fprintf('s04: NOTE: DEM_initial is a naive back-strip, not a paleotopography.\n');
 
 % --- report ---
 [peak_val, peak_idx] = max(total_uplift(:));

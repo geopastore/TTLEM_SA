@@ -25,8 +25,9 @@ function uplift_profile = u01_flexural_profile(distance_grid, Te, amplitude, fau
 %     with E = 1e11 Pa, nu = 0.25
 %   Flexural parameter alpha = (4*D / (delta_rho * g))^(1/4)
 %     with delta_rho = 550 kg/m^3, g = 9.81 m/s^2
-%   For Te = 35 km this yields alpha ~130 km, consistent with Daly 2020's
-%   observed ~125 km half-wavelength.
+%   For Te = 35 km this yields alpha ~130 km. Note alpha is NOT the
+%   half-wavelength: the first zero-crossing is at pi/2*alpha (~204 km) and
+%   the half-wavelength is pi*alpha (~407 km). See docs/assumptions_log.md.
 %   Profile: u(x) = amplitude * exp(-x/alpha) .* cos(x/alpha),  x > 0
 %
 % Dependencies: none (pure MATLAB)

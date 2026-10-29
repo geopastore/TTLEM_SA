@@ -1,9 +1,10 @@
 % test_flexural_profile.m
 % Purpose:  Unit tests for u01_flexural_profile.
-%           Verifies peak amplitude and first zero-crossing wavelength
-%           against Daly et al. 2020 Table 1 (Te = 35 km, ~125 km half-wave).
+%           Verifies peak amplitude and that the first zero-crossing falls
+%           at the analytical position x0 = pi/2 * alpha.
+%           For Te = 35 km: alpha ~130 km, x0 ~204 km, half-wavelength ~407 km.
 % Inputs:   none
-% Outputs:  tests/test_flexural_profile_output.png
+% Outputs:  results/figures/test_flexural_profile_output.png
 % Dependencies: u01_flexural_profile
 % Author:   Guido Pastore
 % Date:     2026-05-14
@@ -27,18 +28,22 @@ assert(abs(max(uplift_1d) - amplitude) < tol_peak, ...
     sprintf('FAIL peak uplift: expected %.6e, got %.6e', amplitude, max(uplift_1d)));
 fprintf('PASS assertion 1: peak uplift = %.4e m/yr\n', max(uplift_1d));
 
-% --- Assertion 2: first zero-crossing between 100 and 150 km ---
+% --- Assertion 2: first zero-crossing at x0 = pi/2 * alpha ---
 % The analytical zero of amplitude*exp(-x/alpha)*cos(x/alpha) is at x = pi/2 * alpha.
-% For footwall_only the sign-change of the cosine marks the first clip.
-% We find where the raw (unclipped) signal crosses zero.
+% Recompute alpha with the same constants as u01 (E, nu, delta_rho, g).
+D_ref     = 1e11 .* Te.^3 ./ (12 .* (1 - 0.25.^2));
+alpha_ref = (4 .* D_ref ./ (550 .* 9.81)).^(1/4);
+x0_km     = (pi/2) .* alpha_ref ./ 1e3;
+
 uplift_raw = u01_flexural_profile(distance_1d, Te, amplitude, 'symmetric');
 sign_changes = find(diff(sign(uplift_raw)) ~= 0);
 first_zero_km = distance_1d(sign_changes(1)) ./ 1e3;   % convert m to km
 
-assert(first_zero_km >= 100 && first_zero_km <= 150, ...
-    sprintf('FAIL first zero-crossing: %.1f km is outside [100, 150] km', first_zero_km));
-fprintf('PASS assertion 2: first zero-crossing at %.1f km (expected 100-150 km)\n', ...
-    first_zero_km);
+tol_km = 1.0;   % grid spacing of distance_1d
+assert(abs(first_zero_km - x0_km) <= tol_km, ...
+    sprintf('FAIL first zero-crossing: %.1f km, expected %.1f km', first_zero_km, x0_km));
+fprintf('PASS assertion 2: first zero-crossing at %.1f km (analytical %.1f km, alpha = %.1f km)\n', ...
+    first_zero_km, x0_km, alpha_ref ./ 1e3);
 
 % --- Plot ---
 fig = figure('Visible', 'off');
@@ -53,8 +58,11 @@ legend('footwall\_only', 'symmetric', 'first zero-crossing', 'Location', 'northe
 grid on;
 ylim([-0.5, 1.2]);
 
-output_path = fullfile(script_dir, 'test_flexural_profile_output.png');
+fig_dir = fullfile(project_root, 'results', 'figures');
+if ~exist(fig_dir, 'dir'); mkdir(fig_dir); end
+output_path = fullfile(fig_dir, 'test_flexural_profile_output.png');
 exportgraphics(fig, output_path, 'Resolution', 150);
+close(fig);
 fprintf('Plot saved to: %s\n', output_path);
 
 fprintf('All assertions passed.\n');

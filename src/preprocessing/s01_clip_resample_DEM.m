@@ -42,11 +42,15 @@ aoi_lat_range = [-14, -8];
 aoi_lon_range = [27,  33];
 centroid_lon  = mean(aoi_lon_range);   % 30 deg E
 
+% Zone string uses latitude band L (8-16 S); only the zone number and the
+% southern hemisphere matter for the projection.
 if centroid_lon >= 30
     epsg_code = 32736;
+    utm_zone  = '36L';
     utm_label = 'UTM zone 36S (EPSG:32736)';
 else
     epsg_code = 32735;
+    utm_zone  = '35L';
     utm_label = 'UTM zone 35S (EPSG:32735)';
 end
 fprintf('s01: Selected %s based on centroid lon = %.1f deg E\n', utm_label, centroid_lon);
@@ -55,7 +59,9 @@ fprintf('s01: Selected %s based on centroid lon = %.1f deg E\n', utm_label, cent
 fprintf('s01: Reprojecting to UTM (bilinear)...\n');
 native_res = DEM_raw.cellsize .* 111320;   % rough deg -> m conversion for initial res
 native_res = max(30, round(native_res));   % clamp to at least 30 m
-DEM_utm = reproject2utm(DEM_raw, native_res);
+% Force the zone: reproject2utm otherwise picks it from the raw DEM centre,
+% which can differ from the zone used for the AOI box below (AOI straddles 30 E).
+DEM_utm = reproject2utm(DEM_raw, native_res, 'zone', utm_zone);
 
 % --- define AOI bounding box in UTM with 25 km buffer ---
 buf = 25e3;   % metres

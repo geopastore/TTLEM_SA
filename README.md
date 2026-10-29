@@ -4,6 +4,25 @@ Landscape evolution model of the Chambeshi River drainage system, northern Zambi
 simulating drainage reorganisation over the last 4 Ma. Part of the PLIODIS ERC
 project on Pliocene hominin dispersal corridors in southern Africa.
 
+Note: file and function names use the spelling *Cambeshi* (e.g.
+`ttlem_set_Cambeshi`); the river is the Chambeshi.
+
+## Repository layout
+
+```
+data/raw/          inputs (untracked, see data/raw/README.md)
+data/processed/    grids written by preprocessing (untracked)
+data/validation/   observational constraints for model checks
+src/preprocessing/ s01-s05 + run_preprocessing.m
+src/uplift/        uplift kernels (u01_flexural_profile)
+src/ttlem_driver/  TTLEM parameter set-up
+src/postprocessing/, src/utils/, src/ttlem_internals/  (empty, reserved)
+results/runs/      one sub-folder per hypothesis run (untracked)
+results/figures/   exported figures (untracked)
+docs/              assumptions, parameters, limitations
+tests/             unit tests
+```
+
 ## Data sources
 
 | Dataset | Source |
@@ -23,9 +42,11 @@ project on Pliocene hominin dispersal corridors in southern Africa.
 
 1. Add TopoToolbox and TTLEM to the MATLAB path.
 2. Run `setup_project.m` to create the directory tree (safe to re-run).
-3. Place your DEM and fault-trace shapefiles in `data/raw/`.
-4. Run `src/preprocessing/` scripts to produce the processed grids.
-5. Inspect `tests/test_flexural_profile.m` to verify the uplift kernel.
+3. Place the DEM, geology and fault shapefiles in `data/raw/` (file names and
+   attributes listed in `data/raw/README.md`).
+4. Run `src/preprocessing/run_preprocessing.m` to produce the processed grids
+   in `data/processed/` and check figures in `results/figures/`.
+5. Run `tests/test_flexural_profile.m` to verify the uplift kernel.
 6. Configure a hypothesis directory under `results/runs/` and call
    `ttlem_set_Cambeshi(resultsdir)` to build the parameter struct, then
    pass it to the TTLEM driver once it is ready.

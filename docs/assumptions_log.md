@@ -47,3 +47,11 @@ fault cell to fw_azimuth, not by topographic inference. This is robust to smooth
 where topographic asymmetry is ambiguous, but requires accurate azimuth values in the
 shapefile attribute table.
 Added: 2026-05-15.
+
+## Flexural width vs. Daly 2020 (open question)
+
+u01_flexural_profile uses Te = 35 km, giving alpha ~130 km and a footwall uplift that decays
+to zero ~204 km from each fault. Earlier documentation equated alpha with Daly et al. 2020's
+"~125 km half-wavelength", which is incorrect (half-wavelength = pi*alpha ~ 407 km). Te is kept
+at 35 km pending a check of the paper; the footwall uplift removed in s04 is therefore broad.
+Added: 2026-10-29.

@@ -36,7 +36,11 @@ effective erodibility seen by the stream-power law.
 
 Elastic flexural model following Daly et al. 2020.
 - Te = 35 km (effective elastic thickness). Source: Daly et al. 2020 Table 1.
-- Flexural parameter alpha ~ 130 km (computed), matching observed ~125 km half-wavelength.
+- Flexural parameter alpha ~ 130 km (computed). The uplift profile exp(-x/alpha)cos(x/alpha)
+  reaches zero at pi/2*alpha ~ 204 km from the fault; its half-wavelength is pi*alpha ~ 407 km.
+  **To verify:** the ~125 km figure attributed to Daly et al. 2020 must be checked against the
+  paper. If it is a zero-crossing distance or half-wavelength, Te = 35 km is too large for it
+  (a 125 km zero-crossing implies alpha ~ 80 km, i.e. Te ~ 18 km with the constants in u01).
 - Cumulative footwall uplift amplitude = 800 m. Source: Daly 2020 footwall relief on the
   Muchinga escarpment and equivalent rift shoulders.
 - Faults included: Luangwa_W, Luangwa_E, Mporokoso, Mweru, Upemba, Luapula (all with defined

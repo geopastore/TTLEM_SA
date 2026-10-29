@@ -4,6 +4,11 @@
 # macOS
 .DS_Store
 
+# Raw inputs (large; see data/raw/README.md)
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/README.md
+
 # Processed grids (large binary; regenerate from raw)
 data/processed/*.mat
 
